@@ -1,6 +1,15 @@
 import unittest
 
-from src.leetcode.leetcode import ListNode, reverse_k_group, merge_k_lists, is_valid_sudoku, four_sum2
+from src.leetcode.leetcode import (
+    ListNode, 
+    reverse_k_group, 
+    merge_k_lists, 
+    is_valid_sudoku, 
+    four_sum2, 
+    divide,
+    find_substring,
+    valid_longest_parantheses,
+)
 
 class TestLeetCode(unittest.TestCase):
     # FIXME
@@ -71,6 +80,53 @@ class TestLeetCode(unittest.TestCase):
             actual.sort()
             for i in range(len(expected)):
                 self.assertEqual(expected[i], actual[i]) 
+
+    def test_divide(self):
+        tests = [
+            (0, 10, 0),
+            (10, 3, 3),
+            (-7, 3, -2),
+            (7, -3, -2),
+            (-10, -5, 2)
+        ]
+        for (divident, divisor, expected) in tests:
+            actual = divide(divident, divisor)
+            self.assertEqual(actual, expected)
+        
+
+    def test_find_substring(self):
+        tests = [
+            ("barfoothefoobarman", ["foo", "bar"], [0, 9]),
+            ("barfoofoobarthefoobarman", ["bar","foo","the"], [6,9,12]),
+            ("wordgoodgoodgoodbestword", ["word","good","best","word"], []),
+            # Large inputs
+            #("a" * 10000, ["a"] * 10000, [0]),
+            #("a" * 10000, ["a"] * 5000, [0, 5000]),
+        ]
+        for (s, words, expected) in tests:
+            actual = find_substring(s, words)
+            self.assertEqual(set(actual), set(expected))
+        
+    def test_valid_longest_parantheses(self):
+        tests = [
+            # Edge cases.
+            ("", 0),
+            ("((((", 0),
+            ("))))", 0),
+            # Problem examples.
+            ("(()", 2),
+            (")()())", 4),
+            # Larger sequences:
+            ("((()()))", 8),
+            ("((()))(())", 10),
+            (")(())(((())))(", 12),
+            (")(())((((())))", 8), # extra paren
+            # Problem samples after submitting:
+            ("()(())", 6)
+        ]
+        for (s, expected) in tests:
+            actual = valid_longest_parantheses(s)
+            self.assertEqual(expected, actual, s)
 
 # Test helpers
 

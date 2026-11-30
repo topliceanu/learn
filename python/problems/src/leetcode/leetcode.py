@@ -236,4 +236,142 @@ def four_sum2(nums: list[int], target: int) -> list[list[int]]:
                     l -= 1
     return out
 
-                
+# Problem 30: Substring with Concatenation of all Words
+# See: https://leetcode.com/problems/substring-with-concatenation-of-all-words/
+# Note: words can contain duplicates!
+def find_substring(s: str, words: list[str]) -> list[int]:
+    words_len = sum([len(w) for w in words])
+    i = 0
+    out = []
+    while i < len(s) - words_len: 
+        if not is_permutation_v2(words, s, i):
+            i += 1
+            continue
+        out.append(i)
+        i += 1
+    return out
+
+def is_permutation(words: list[str], s: str, i: int) -> bool:
+    words = words[:] # Make a copy in order to modify it!
+    while len(words) != 0:
+        found_word_idx: int = -1
+        for j, word in enumerate(words):
+            if s.startswith(word, i):
+                found_word_idx = j
+                break
+        if found_word_idx != -1:
+            i += len(words[found_word_idx])
+            del words[found_word_idx]
+        else:
+            return False
+    return True
+
+def is_permutation_v2(words: list[str], s: str, i: int) -> bool:
+    # Idea: find and "remove" words from the trie in s at index i until the trie is empty.
+    words_map = set()
+
+    while len(words_map) != len(words):
+        found = None
+        for j, word in enumerate(words):
+            if s.startswith(word, i):
+                if j in words_map:
+                    continue
+                else:
+                    found = j
+                    break
+        if found is not None:
+            i += len(words[found])
+            words_map.add(found)
+        else:
+            return False
+    return True
+
+# Problem 29: divide two integers
+# Source: https://leetcode.com/problems/divide-two-integers/description/
+def divide(dividend: int, divisor: int) -> int:
+    if divisor == 0:
+        exit(1)
+    # divident / divisor = quotient, remainder 
+    quotient = 0
+    while abs(dividend) >= abs(divisor):
+        if (dividend < 0 and divisor > 0) or (dividend > 0 and divisor < 0):
+            dividend += divisor
+            quotient -= 1
+        else:
+            dividend -= divisor
+            quotient += 1
+    return quotient
+
+# Problem 30: Substring with concatenation of all words.
+# Source: https://leetcode.com/problems/substring-with-concatenation-of-all-words/
+def find_substring(s: str, words: list[str]) -> list[int]:
+    words_len = sum([len(w) for w in words])
+    i = 0
+    out = []
+    while i < len(s): 
+        if not is_permutation_v2(words, s, i):
+            i += 1
+            continue
+        out.append(i)
+        i += 1
+    return out
+
+def is_permutation(words: list[str], s: str, i: int) -> bool:
+    words = words[:] # Make a copy in order to modify it!
+    while len(words) != 0:
+        found_word_idx: int = -1
+        for j, word in enumerate(words):
+            if s.startswith(word, i):
+                found_word_idx = j
+                break
+        if found_word_idx != -1:
+            i += len(words[found_word_idx])
+            del words[found_word_idx]
+        else:
+            return False
+    return True
+
+def is_permutation_v2(words: list[str], s: str, i: int) -> bool:
+    # Idea: find and "remove" words from the trie in s at index i until the trie is empty.
+    words_map = {}
+
+    while len(words_map) != len(words):
+        found = None
+        for j, word in enumerate(words):
+            if s.startswith(word, i):
+                if (j, word) in words_map:
+                    continue
+                else:
+                    found = (j, word)
+                    break
+        if found:
+            words_map[(j, word)] = True
+            i += len(word)
+        else:
+            return False
+    return Truede
+
+# Problem 32: Longest Valid Parantheses
+# Source: https://leetcode.com/problems/longest-valid-parentheses/
+def valid_longest_parantheses(s: str) -> int: 
+    if len(s) == 0:
+        return 0
+    stack = [] # Keeps track of the indices of open parantheses.
+    max_len = 0
+    last = {-1: 0} # last_idx -> last_len
+    for i, c in enumerate(s):
+        if c == '(':
+            stack.append(i)
+        elif c == ')':
+            if len(stack) == 0: # no current open parens.
+                continue
+            j = stack.pop()
+            if j-1 in last:
+                last[i] = last[j-1] + i-j+1
+            else:
+                last[i] = i-j+1
+        else:
+            continue
+    return max(last.values())
+
+
