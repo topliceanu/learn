@@ -30,3 +30,13 @@ This repository implements distributed systems primitives and protocols in async
 - Never print full files or large blocks of generated code in your final response.
 - After writing or editing files via tools, provide only a brief bulleted summary of the key changes, modified functions, and notable architectural decisions.
 - Only include short code snippets (under 5–10 lines) if you need to highlight a specific edge case or ask for confirmation.
+
+## Planning Mode (`/plan`)
+- When the user starts a message with `/plan` or asks for a plan:
+  - **DO NOT** call `write`, `edit`, or any file-modifying `bash` commands.
+  - Only use `read` or read-only `bash` commands (`rg`, `git status`, `git diff`, `cargo check`) to inspect the codebase.
+  - Output a concise implementation plan listing:
+    1. Files to create or modify.
+    2. Exact Rust structs, enums, traits, and function signatures.
+    3. Edge cases and Tokio test scenarios to verify.
+  - Wait for explicit user approval before making any edits.

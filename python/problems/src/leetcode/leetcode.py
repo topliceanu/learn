@@ -374,4 +374,41 @@ def valid_longest_parantheses(s: str) -> int:
             continue
     return max(last.values())
 
+# Problem 38: Count and Say
+# See: https://leetcode.com/problems/count-and-say/description/
 
+def count_and_say(n: int) -> str:
+    out = "1"
+    for i in range(2, n+1):
+        out = run_len_enc(out)
+    return out
+
+
+def run_len_enc(n: str) -> str:
+    out = ""
+    last = n[0]
+    last_count = 1
+    for i in range(1, len(n)):
+        if n[i] == last:
+            last_count += 1
+        else:
+            out += str(last_count) + last
+            last = n[i]
+            last_count = 1
+    out += str(last_count) + last
+    return out
+
+# let count_and_say n =
+#    let rec consume y = function
+#    | [] -> (0, [])
+#    | x::xs as all -> 
+#        if y == x then 
+#            let subcount, rest = consume y, xs
+#            in (1 + subcount, rest)
+#        else (0, all)
+#    in let rec run_len_enc = function
+#    | [] -> ""
+#    | head::_ as all -> 
+#        let count, rest = consume head all
+#        in count + head + run_len_enc rest
+#    in run_len_enc (n-1)

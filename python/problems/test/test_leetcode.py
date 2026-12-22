@@ -9,6 +9,7 @@ from src.leetcode.leetcode import (
     divide,
     find_substring,
     valid_longest_parantheses,
+    count_and_say,
 )
 
 class TestLeetCode(unittest.TestCase):
@@ -127,6 +128,18 @@ class TestLeetCode(unittest.TestCase):
         for (s, expected) in tests:
             actual = valid_longest_parantheses(s)
             self.assertEqual(expected, actual, s)
+
+    def test_count_and_say(self):
+        tests = [
+            (1, "1"),
+            (2, "11"),
+            (3, "21"),
+            (4, "1211"),
+        ]
+        for (n, expected) in tests:
+            actual = count_and_say(n)
+            self.assertEqual(expected, actual, n)
+
 
 # Test helpers
 
