@@ -14,7 +14,7 @@ example = torch.tensor([
     [[1, 9], [2, 3]],
     [[5, 6], [8, 8]],
 ])
-rand_tensor = torch.rand(example.shape)
+rand_tensor = torch.rand(size=example.shape)
 random_image_size_tensor = torch.rand(size=(224, 224, 3))
 zeros = torch.zeros(size=(3, 4))
 ones = torch.ones(size=(3, 4))
